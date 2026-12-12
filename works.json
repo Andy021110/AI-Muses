@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "astra",
+    "folder": "characters/chatgpt-astra/deepsky",
+    "name": "ChatGPT · Astra",
+    "title": "星海·深空",
+    "caption": "别急着许愿。再看一眼，流星还在她眼睛里。",
+    "alt": "银发龙女回眸，流星从右侧的靛蓝银河划过",
+    "seconds": 15,
+    "width": 2560,
+    "height": 1440,
+    "audio": "配乐",
+    "bvid": "BV1ecywzxEcP",
+    "sha256": "49ea92052e0094ab85761e8a20a6fca4f134b0cfa65b697874296d4e7b11130e"
+  },
+  {
+    "slug": "rain",
+    "folder": "characters/gemini/rain",
+    "name": "Gemini",
+    "title": "雨将停",
+    "caption": "她想知道，碰碎一颗星星，要等多久它才会重新亮起来。",
+    "alt": "紫发猫耳少女在天台俯身，指尖下的水纹映着黄昏",
+    "seconds": 16,
+    "width": 2880,
+    "height": 1864,
+    "audio": "环境音",
+    "bvid": "BV1SgywzJEHF",
+    "sha256": "b9d8aa40b57d0872f345418dce7d7458b5b18de984002cb5d8bf0600c7a65699"
+  }
+]
