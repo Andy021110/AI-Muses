@@ -2,7 +2,15 @@
 
 一颗星落进她的眼睛，另一颗落在雨后的天台。
 
-[个人实验室](https://47.76.25.13/portfolio/#playground)　/　高明翰的 AI 拟人动态壁纸系列
+[个人实验室](https://47.76.25.13/portfolio/#playground)　/　高明翰的 AI 拟人短片与动态壁纸
+
+## 我想成为谁？　·　ChatGPT · Astra
+
+[![长发的 Astra 在星空下回过头，眼中映着紫色星光](characters/chatgpt-astra/choice/cover.jpg)](characters/chatgpt-astra/choice/)
+
+祂划过了整片银河，又往回划了一次。
+
+**[作品介绍](characters/chatgpt-astra/choice/)**　·　50 秒　·　中文对白与配乐
 
 ## 星海·深空　·　ChatGPT · Astra
 

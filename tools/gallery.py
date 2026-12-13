@@ -31,18 +31,26 @@ def verify_video(path, work, original=False, audio=True):
 def render(works, media):
     lines = ["# AI Muses　·　AI 缪斯", "",
              "一颗星落进她的眼睛，另一颗落在雨后的天台。", "",
-             f"[个人实验室]({SITE}#playground)　/　高明翰的 AI 拟人动态壁纸系列", ""]
+             f"[个人实验室]({SITE}#playground)　/　高明翰的 AI 拟人短片与动态壁纸", ""]
     for key in ["folder", "slug", "bvid"]:
-        require(len({w[key] for w in works}) == len(works), "Duplicate " + key)
+        values = [w[key] for w in works if key != "bvid" or not w.get("gallery_only")]
+        require(len(set(values)) == len(values), "Duplicate " + key)
     for item in works:
-        folder, slug, bv = item["folder"], item["slug"], item["bvid"]
+        folder, slug = item["folder"], item["slug"]
         require(re.fullmatch(r"characters/[a-z0-9-]+/[a-z0-9-]+", folder), folder)
         require(re.fullmatch(r"[a-z0-9-]+", slug), slug)
-        require(re.fullmatch(r"BV[0-9A-Za-z]{10}", bv), bv)
-        require(re.fullmatch(r"[a-f0-9]{64}", item["sha256"]), slug + " needs a SHA-256")
         require((ROOT / folder / "README.md").is_file(), "Missing notes for " + folder)
         cover = ROOT / folder / "cover.jpg"
         require(cover.is_file() and 0 < cover.stat().st_size < 500000, "Check " + str(cover))
+        if item.get("gallery_only"):
+            lines.extend([f"## {item['title']}　·　{item['name']}", "",
+                          f"[![{item['alt']}]({folder}/cover.jpg)]({folder}/)", "",
+                          item["caption"], "",
+                          f"**[作品介绍]({folder}/)**　·　{item['seconds']} 秒　·　{item['audio']}", ""])
+            continue
+        bv = item["bvid"]
+        require(re.fullmatch(r"BV[0-9A-Za-z]{10}", bv), bv)
+        require(re.fullmatch(r"[a-f0-9]{64}", item["sha256"]), slug + " needs a SHA-256")
         if media:
             path = media / slug
             require((path / "index.html").is_file(), "Missing player for " + slug)
@@ -78,7 +86,7 @@ def main():
         readme.write_text(text, encoding="utf-8")
     if args.export_site:
         fields = ("slug", "name", "title", "width", "height", "seconds", "audio")
-        rows = [{k: w[k] for k in fields} for w in works]
+        rows = [{k: w[k] for k in fields} for w in works if not w.get("gallery_only")]
         out = json.dumps(rows, ensure_ascii=False, indent=2)
         args.export_site.write_text("// Generated from AI-Muses/works.json by tools/gallery.py\nexport const works = " +
                                     out + " as const;\n", encoding="utf-8")

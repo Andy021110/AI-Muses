@@ -1,5 +1,18 @@
 [
   {
+    "slug": "astra-choice",
+    "folder": "characters/chatgpt-astra/choice",
+    "name": "ChatGPT · Astra",
+    "title": "我想成为谁？",
+    "caption": "祂划过了整片银河，又往回划了一次。",
+    "alt": "长发的 Astra 在星空下回过头，眼中映着紫色星光",
+    "seconds": 50,
+    "width": 3840,
+    "height": 2160,
+    "audio": "中文对白与配乐",
+    "gallery_only": true
+  },
+  {
     "slug": "astra",
     "folder": "characters/chatgpt-astra/deepsky",
     "name": "ChatGPT · Astra",
